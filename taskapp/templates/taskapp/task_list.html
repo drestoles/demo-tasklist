@@ -1,0 +1,16 @@
+{% extends 'taskapp/base.html' %}
+{% block content %}
+    <a href="/taskapp/add">Add Task</a>
+    <br/>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+    <ul>
+    {% for task in tasks %}
+        <li>{{ task.0 }} : {{ task.1|date:"Y-m-d" }}</li>
+    {% endfor %}
+    </ul>
+
+{% endblock %}
