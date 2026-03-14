@@ -82,8 +82,8 @@ WSGI_APPLICATION = 'tasklist.wsgi.application'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 os.environ.setdefault("PGDATABASE", "tasklist")
-os.environ.setdefault("PGUSER", "username")
-os.environ.setdefault("PGPASSWORD", "")
+os.environ.setdefault("PGUSER", "postgres")
+os.environ.setdefault("PGPASSWORD", "postgres")
 os.environ.setdefault("PGHOST", "localhost")
 os.environ.setdefault("PGPORT", "5432")
 
@@ -143,7 +143,7 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "static")
 ]
 
-MEDIA_ROOT = BASE_DIR/os.getenv("MEDIA_ROOT")
+MEDIA_ROOT = BASE_DIR/'media'
 MEDIA_URL = '/media/'
 
 # Default primary key field type
