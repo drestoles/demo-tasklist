@@ -1,0 +1,15 @@
+{% extends 'taskapp/base.html' %}
+{% block title %}{{task.name}}{% endblock %}
+{% block content %}
+    <a href="{% url 'ledger:task-list' %}">Back to task list</a>
+    <h2>Created by: {{ task.profile.user.username }}</h2>
+    <h2>{{ task.name }}</h2>
+    <h3>{{ task.due_date|date:"M j, Y, h:i A" }}</h3>
+
+    {% if task.task_image %}
+        <img src="{{ task.task_image.url}}" alt="some task image">
+    {% endif %}
+
+    <a href="{% url 'ledger:task-update' pk=task.pk %}">Update</a>
+
+{% endblock %}

@@ -1,15 +1,16 @@
 {% extends 'taskapp/base.html' %}
 {% block content %}
-    <a href="/taskapp/add">Add Task</a>
+    {% if user.is_authenticated %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Submit</button>
+        </form>
+    {% endif %}
     <br/>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Submit</button>
-    </form>
     <ul>
-    {% for task in tasks %}
-        <li>{{ task.0 }} : {{ task.1|date:"Y-m-d" }}</li>
+    {% for task in task_list %}
+        <a href={{ task.get_absolute_url }}><li>{{ task.name }} : {{ task.due_date|date:"M j, Y, h:i A" }}</li></a>
     {% endfor %}
     </ul>
 

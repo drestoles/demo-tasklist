@@ -1,8 +1,17 @@
 from django import forms
 
-class TaskForm(forms.Form):
+from .models import *
+
+
+class TaskForm(forms.ModelForm):
     """
     Form for handling Task objects.
     """
-    task_name = forms.CharField(label="Task name")
-    task_date = forms.DateField(label="Date")
+    class Meta:
+        model = Task
+        fields = ["name", "due_date", "taskgroup", "task_image"]
+        widgets = {
+            'due_date': forms.TextInput(
+                attrs={ 'type': 'datetime-local' }
+            )
+        }
